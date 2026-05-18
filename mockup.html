@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AirOps for Enterprise — Mockup</title>
+    <link rel="preconnect" href="https://cdn.airops.com" crossorigin />
+    <!--
+      AirOps brand fonts loaded via @font-face from the hosted Brand Kit CDN.
+      Per brand rule: fallbacks (Georgia, Helvetica Neue, DM Mono) are emergency-only
+      and must never appear as a first choice in any font stack.
+    -->
+    <style>
+      @font-face {
+        font-family: "Serrif VF";
+        src: url("https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc3NzE3NzEzLCJwdXIiOiJibG9iX2lkIn19--685ad0c7e3d333997d82b1b46f179595430a8828/serrifvf.woff2") format("woff2-variations"),
+               url("https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc3NzE3NzEzLCJwdXIiOiJibG9iX2lkIn19--685ad0c7e3d333997d82b1b46f179595430a8828/serrifvf.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Saans";
+        src: url("https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc3NzE3NzE0LCJwdXIiOiJibG9iX2lkIn19--9f674bc2e70a8c38fb991e901b0f0e0b7a13d8d3/saans-regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Saans Mono";
+        src: url("https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc3ODE2NzIyLCJwdXIiOiJibG9iX2lkIn19--b1dbb85975738a9d9cd2da9910e0990fa51aa87d/SaansMono-Medium.otf") format("opentype");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      html { font-synthesis-weight: auto; font-synthesis-style: auto; }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // AirOps Brand Kit tokens — palette + type scale + spacing + radius
+      tailwind.config = {
+        corePlugins: { preflight: true },
+        theme: {
+          extend: {
+            colors: {
+              // Primary green palette
+              forest:    "#002910", // Green 600 — large surfaces, hero, footer
+              "near-black": "#000d05", // Primary text on light
+              green: {
+                50:  "#f8fffb",
+                100: "#dfeae3",
+                200: "#CCFFE0",
+                500: "#008c44", // Primary brand green
+                600: "#002910",
+              },
+              interaction: "#00ff64", // Neon, hover/accent on dark, primary button fill
+              label:       "#EEFF8C", // Pill/tag fill (with mono text)
+              "off-white": "#F8FFFA",
+              "text-secondary": "#676c79",
+              "text-tertiary":  "#a5aab6",
+              "stroke-primary": "#ecedef",
+              "stroke-green":   "#d4e8da",
+            },
+            fontFamily: {
+              display: ['"Serrif VF"', "Georgia", "serif"],
+              sans:    ['"Saans"', '"Helvetica Neue"', "system-ui", "sans-serif"],
+              mono:    ['"Saans Mono"', '"DM Mono"', "ui-monospace", "monospace"],
+            },
+            letterSpacing: {
+              display: "-0.02em",
+              mono:    "0.08em",
+            },
+            maxWidth: { brand: "1200px" },
+            borderRadius: { none: "0", btn: "9999px" },
+          },
+        },
+      };
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "Saans", "Helvetica Neue", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background: #F8FFFA;
+        color: #000d05;
+      }
+
+      /* Container — AirOps spec: max 1200px, 64px / 24px horizontal padding */
+      .container-brand { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+      @media (min-width: 1024px) { .container-brand { padding-left: 64px; padding-right: 64px; } }
+
+      /* Type styles — AirOps scale (Display/H1 96/1, H2 56/1.1, H3 40/1.04, weights and tracking per spec) */
+      .t-display { font-family: "Serrif VF", Georgia, serif; font-weight: 400; line-height: 1.0;  letter-spacing: -0.02em; }
+      .t-h2      { font-family: "Serrif VF", Georgia, serif; font-weight: 400; line-height: 1.1;  letter-spacing: -0.02em; }
+      .t-h3      { font-family: "Serrif VF", Georgia, serif; font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; }
+      .t-section { font-family: "Saans", "Helvetica Neue", sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; }
+      .t-h5      { font-family: "Saans", "Helvetica Neue", sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; }
+      .t-body-lg { font-family: "Saans", "Helvetica Neue", sans-serif; font-size: 18px; line-height: 1.6; }
+      .t-body    { font-family: "Saans", "Helvetica Neue", sans-serif; font-size: 16px; line-height: 1.5; }
+      .t-small   { font-family: "Saans", "Helvetica Neue", sans-serif; font-size: 14px; line-height: 1.4; }
+
+      /* Mono label / eyebrow — Saans Mono, all-caps, 11–12px, weight 500, tracking 0.08em */
+      .label-mono {
+        font-family: "Saans Mono", "DM Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .pill-label {
+        display: inline-block;
+        padding: 4px 8px;
+        background: #EEFF8C;
+        color: #000d05;
+        font-family: "Saans Mono", "DM Mono", ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 0;
+      }
+
+      /* Buttons — pill shape is the one exception to sharp corners */
+      .btn-primary {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: #00ff64; color: #000d05;
+        font-family: "Saans", "Helvetica Neue", system-ui, sans-serif;
+        font-weight: 600; font-size: 15px;
+        padding: 14px 28px;
+        border-radius: 9999px;
+        transition: background 120ms ease;
+      }
+      .btn-primary:hover { background: #00e066; }
+
+      /* Inputs — sharp corners */
+      .input-brand {
+        background: #ffffff; color: #000d05;
+        border: 1px solid #d4e8da;
+        padding: 14px 18px;
+        font-family: "Saans", "Helvetica Neue", system-ui, sans-serif;
+        font-size: 16px;
+        outline: none;
+      }
+      .input-brand:focus { border-color: #008c44; box-shadow: 0 0 0 3px #CCFFE0; }
+      .input-brand::placeholder { color: #a5aab6; }
+
+      /* Open-state chevron */
+      details[open] > summary .chev { transform: rotate(180deg); }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============================== NAV ============================== -->
+    <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+      <div class="container-brand flex h-16 md:h-20 items-center justify-between">
+        <a href="#top" class="flex items-center" aria-label="AirOps">
+          <img
+            id="logo-img"
+            src="https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc3NzE3NTkzLCJwdXIiOiJibG9iX2lkIn19--e377642a60a472285a3ec5430e5a26157548328c/airops-logo-on-forest.svg"
+            alt="AirOps"
+            class="h-6 md:h-7 w-auto"
+          />
+        </a>
+        <nav class="hidden md:flex items-center gap-8" id="nav-links">
+          <a href="#features" class="t-small font-medium text-white/85 hover:text-white">How it works</a>
+          <a href="#quote" class="t-small font-medium text-white/85 hover:text-white">Customer stories</a>
+          <a href="#faq" class="t-small font-medium text-white/85 hover:text-white">Pricing</a>
+        </nav>
+        <a href="#book" class="btn-primary !text-[14px] !py-[10px] !px-[22px]">Book a Demo</a>
+      </div>
+    </header>
+
+    <!-- ============================== HERO ============================== -->
+    <section id="top" class="relative overflow-hidden" style="background: #002910;">
+      <!-- Restrained horizontal sweep texture (replaces dot grid for enterprise feel) -->
+      <div aria-hidden class="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style="background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.65) 0 1px, transparent 1px 110px);"></div>
+      <!-- Single low-opacity green corner wash (no startup glow) -->
+      <div aria-hidden class="pointer-events-none absolute -bottom-40 -right-40 h-[42rem] w-[42rem]" style="background: radial-gradient(closest-side, rgba(0,140,68,0.22), transparent 70%);"></div>
+      <!-- Hairline divider at bottom of hero -->
+      <div aria-hidden class="pointer-events-none absolute inset-x-0 bottom-0 h-px" style="background: rgba(255,255,255,0.08);"></div>
+
+      <div class="container-brand relative pt-36 md:pt-44 pb-20 md:pb-28">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left: copy + form -->
+          <div class="lg:col-span-7">
+            <span class="label-mono" style="color: #00ff64;">AirOps for Enterprise</span>
+            <h1 class="t-display mt-6 text-white text-[48px] sm:text-[60px] md:text-[72px] lg:text-[80px]">
+              Enterprise content engineering, built for <em class="italic" style="color: #00ff64;">AI search</em>.
+            </h1>
+            <p class="t-body-lg mt-7 max-w-[600px] text-white/85">
+              Other tools surface the gaps. AirOps closes them — with workflows that turn visibility data into published, on-brand content your team controls.
+            </p>
+            <form id="book" onsubmit="event.preventDefault(); alert('Mockup — form not wired.');" class="mt-9 flex w-full max-w-[560px] flex-col sm:flex-row gap-3">
+              <label for="hero-email" class="sr-only">Work email</label>
+              <input id="hero-email" type="email" required placeholder="Work email" class="input-brand flex-1" />
+              <button type="submit" class="btn-primary whitespace-nowrap">Book a demo</button>
+            </form>
+            <p class="t-small mt-5 text-white/55">SOC 2 Type II · SSO · Workspace isolation by default</p>
+          </div>
+
+          <!-- Right: enterprise product preview card (Rippling/Ramp pattern) -->
+          <div class="hidden lg:block lg:col-span-5">
+            <div class="relative">
+              <!-- Subtle drop shadow base -->
+              <div aria-hidden class="absolute -inset-4 opacity-30" style="background: radial-gradient(closest-side, rgba(0,255,100,0.18), transparent 65%);"></div>
+
+              <div class="relative" style="background: #ffffff; border: 1px solid rgba(255,255,255,0.10);">
+                <!-- Card header bar -->
+                <div class="flex items-center justify-between px-5 py-3" style="border-bottom: 1px solid #dfeae3;">
+                  <div class="flex items-center gap-2">
+                    <div class="h-2 w-2" style="background: #008c44;"></div>
+                    <span class="label-mono" style="color: #000d05;">Page360 · Enterprise Workspace</span>
+                  </div>
+                  <span class="label-mono" style="color: #676c79;">May 15 2026</span>
+                </div>
+
+                <!-- KPI row -->
+                <div class="grid grid-cols-3" style="border-bottom: 1px solid #dfeae3;">
+                  <div class="p-5" style="border-right: 1px solid #dfeae3;">
+                    <div class="label-mono" style="color: #676c79;">Citation rate</div>
+                    <div class="t-display mt-2" style="font-size: 36px; color: #000d05;">68%</div>
+                    <div class="label-mono mt-1" style="color: #008c44;">▲ 14 PTS</div>
+                  </div>
+                  <div class="p-5" style="border-right: 1px solid #dfeae3;">
+                    <div class="label-mono" style="color: #676c79;">Share of voice</div>
+                    <div class="t-display mt-2" style="font-size: 36px; color: #000d05;">22%</div>
+                    <div class="label-mono mt-1" style="color: #008c44;">▲ 6 PTS</div>
+                  </div>
+                  <div class="p-5">
+                    <div class="label-mono" style="color: #676c79;">Pages refreshed</div>
+                    <div class="t-display mt-2" style="font-size: 36px; color: #000d05;">2,140</div>
+                    <div class="label-mono mt-1" style="color: #008c44;">▲ Q2</div>
+                  </div>
+                </div>
+
+                <!-- Mini chart -->
+                <div class="p-5">
+                  <div class="flex items-center justify-between">
+                    <span class="label-mono" style="color: #000d05;">Citations across AI engines</span>
+                    <span class="pill-label">12-week</span>
+                  </div>
+                  <div class="mt-4 flex items-end gap-1.5" style="height: 92px;">
+                    <div class="flex-1" style="height: 22%; background: #CCFFE0;"></div>
+                    <div class="flex-1" style="height: 30%; background: #CCFFE0;"></div>
+                    <div class="flex-1" style="height: 28%; background: #CCFFE0;"></div>
+                    <div class="flex-1" style="height: 42%; background: #008c44;"></div>
+                    <div class="flex-1" style="height: 38%; background: #008c44;"></div>
+                    <div class="flex-1" style="height: 54%; background: #008c44;"></div>
+                    <div class="flex-1" style="height: 60%; background: #008c44;"></div>
+                    <div class="flex-1" style="height: 72%; background: #008c44;"></div>
+                    <div class="flex-1" style="height: 84%; background: #002910;"></div>
+                    <div class="flex-1" style="height: 88%; background: #002910;"></div>
+                    <div class="flex-1 relative" style="height: 100%; background: #002910;">
+                      <div class="absolute -top-6 left-1/2 -translate-x-1/2 pill-label whitespace-nowrap">+34%</div>
+                    </div>
+                    <div class="flex-1" style="height: 96%; background: #002910;"></div>
+                  </div>
+                  <div class="mt-3 grid grid-cols-12 gap-1.5 label-mono" style="color: #a5aab6;">
+                    <div class="text-center">W1</div>
+                    <div class="text-center"></div>
+                    <div class="text-center"></div>
+                    <div class="text-center">W4</div>
+                    <div class="text-center"></div>
+                    <div class="text-center"></div>
+                    <div class="text-center">W7</div>
+                    <div class="text-center"></div>
+                    <div class="text-center"></div>
+                    <div class="text-center">W10</div>
+                    <div class="text-center"></div>
+                    <div class="text-center">W12</div>
+                  </div>
+                </div>
+
+                <!-- Footer status row -->
+                <div class="flex items-center justify-between px-5 py-3" style="background: #f8fffb; border-top: 1px solid #dfeae3;">
+                  <span class="label-mono" style="color: #000d05;">Action layer · Workflow</span>
+                  <div class="flex items-center gap-2">
+                    <span class="label-mono" style="color: #008c44;">● Publishing 18</span>
+                    <span class="label-mono" style="color: #676c79;">● Review 6</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anchor pills -->
+      <div class="container-brand relative pb-10">
+        <div class="flex flex-wrap gap-2">
+          <a href="#stats" class="label-mono inline-flex items-center gap-2 px-3 py-1.5 border" style="border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: #ffffff;">Proof <span style="color:#00ff64;">↓</span></a>
+          <a href="#features" class="label-mono inline-flex items-center gap-2 px-3 py-1.5 border" style="border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: #ffffff;">How AirOps closes the gap <span style="color:#00ff64;">↓</span></a>
+          <a href="#trust" class="label-mono inline-flex items-center gap-2 px-3 py-1.5 border" style="border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: #ffffff;">Enterprise trust <span style="color:#00ff64;">↓</span></a>
+          <a href="#implementation" class="label-mono inline-flex items-center gap-2 px-3 py-1.5 border" style="border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: #ffffff;">Implementation <span style="color:#00ff64;">↓</span></a>
+          <a href="#faq" class="label-mono inline-flex items-center gap-2 px-3 py-1.5 border" style="border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: #ffffff;">FAQ <span style="color:#00ff64;">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LOGO BAR ============================== -->
+    <section style="background: #F8FFFA; border-bottom: 1px solid #dfeae3;">
+      <div class="container-brand py-14 md:py-16">
+        <p class="t-body text-center" style="color: #676c79;">
+          Trusted by enterprise content teams at Carta, Chime, Webflow, Ramp, and hundreds more.
+        </p>
+        <div class="mt-8 md:mt-10 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 items-center gap-x-8 gap-y-6">
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Carta</div>
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Chime</div>
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Webflow</div>
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Ramp</div>
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Docebo</div>
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Sephora</div>
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Smartsheet</div>
+          <div class="flex h-12 items-center justify-center text-lg font-semibold tracking-tight" style="color:#676c79;">Corsair</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== STAT BLOCK ============================== -->
+    <section id="stats" style="background: #002910;" class="text-white relative overflow-hidden">
+      <div aria-hidden class="pointer-events-none absolute -bottom-32 -left-20 h-[22rem] w-[22rem] rounded-full" style="background: radial-gradient(closest-side, rgba(0,255,100,0.12), transparent);"></div>
+      <div class="container-brand py-24 md:py-32 relative">
+        <div class="max-w-[780px]">
+          <span class="label-mono" style="color: #00ff64;">Quantified proof</span>
+          <h2 class="t-h2 mt-6 text-white text-[44px] md:text-[56px]">
+            <em class="italic" style="color: #00ff64;">200+</em> enterprise teams.<br />One execution layer.
+          </h2>
+          <p class="t-body-lg mt-6 max-w-[640px] text-white/80">
+            AirOps turns visibility data into shipped content. The metrics below come from real enterprise content teams running production workflows on AirOps today.
+          </p>
+        </div>
+        <div class="mt-14 md:mt-20 grid gap-px md:grid-cols-2 lg:grid-cols-4" style="background: rgba(255,255,255,0.10);">
+          <article class="p-8 md:p-10" style="background: #002910;">
+            <div class="t-display text-white" style="font-size: 88px; line-height: 0.95;">5×</div>
+            <div class="t-section mt-6 text-white">Content refresh velocity</div>
+            <div class="label-mono mt-3 text-white/50">Webflow content team</div>
+          </article>
+          <article class="p-8 md:p-10" style="background: #002910;">
+            <div class="t-display text-white" style="font-size: 88px; line-height: 0.95;">3×</div>
+            <div class="t-section mt-6 text-white">Increase in AI search citations</div>
+            <div class="label-mono mt-3 text-white/50">Chime growth team</div>
+          </article>
+          <article class="p-8 md:p-10" style="background: #002910;">
+            <div class="t-display text-white" style="font-size: 88px; line-height: 0.95;">50%</div>
+            <div class="t-section mt-6 text-white">Reduction in production costs</div>
+            <div class="label-mono mt-3 text-white/50">Docebo content team</div>
+          </article>
+          <article class="p-8 md:p-10" style="background: #002910;">
+            <div class="t-display text-white" style="font-size: 88px; line-height: 0.95;">75K<span style="color:#00ff64;">+</span></div>
+            <div class="t-section mt-6 text-white">Tasks per month included</div>
+            <div class="label-mono mt-3 text-white/50">AirOps Enterprise plan</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FEATURE CARDS ============================== -->
+    <section id="features" style="background: #F8FFFA;">
+      <div class="container-brand py-24 md:py-32 space-y-24 md:space-y-32">
+
+        <!-- Card 1: text-left / visual-right -->
+        <article class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <span class="pill-label">The insight-to-action gap</span>
+            <h3 class="t-h3 mt-5" style="color: #000d05; font-size: 40px;">
+              Stop staring at dashboards.<br />Start shipping content.
+            </h3>
+            <p class="t-body-lg mt-6" style="color: #676c79;">
+              Enterprise teams have visibility tools that surface gaps. But the workflow from "we see the gap" to "content is live" is broken. AirOps connects citation intelligence to content workflows, so insight becomes output without switching tools.
+            </p>
+            <div class="mt-8 flex items-start gap-3 p-5" style="background: #CCFFE0; border: 1px solid #d4e8da;">
+              <div class="mt-1 h-2 w-2" style="background: #008c44;"></div>
+              <p class="t-body font-medium" style="color: #000d05;">Webflow 5×'d content refresh velocity on AirOps.</p>
+            </div>
+          </div>
+          <div class="aspect-[5/4] p-8 relative" style="background: #ffffff; border: 1px solid #dfeae3;">
+            <div class="label-mono" style="color: #676c79;">Page360 → Grid → CMS</div>
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="p-4" style="background: #f8fffb; border: 1px solid #dfeae3;">
+                <div class="label-mono" style="color: #676c79;">Gaps</div>
+                <div class="t-display mt-1" style="font-size: 40px; line-height: 1; color: #000d05;">12</div>
+                <div class="mt-2 h-1.5 w-full" style="background: #dfeae3;"><div class="h-1.5" style="width:75%; background: #008c44;"></div></div>
+              </div>
+              <div class="p-4 col-span-2" style="background: #002910; color: #ffffff;">
+                <div class="label-mono" style="color: #00ff64;">Workflow</div>
+                <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="label-mono px-2 py-1" style="background: rgba(255,255,255,0.10);">Detect</span>
+                  <span style="color: #00ff64;">→</span>
+                  <span class="label-mono px-2 py-1" style="background: rgba(255,255,255,0.10);">Draft</span>
+                  <span style="color: #00ff64;">→</span>
+                  <span class="label-mono px-2 py-1" style="background: rgba(255,255,255,0.10);">Review</span>
+                  <span style="color: #00ff64;">→</span>
+                  <span class="label-mono px-2 py-1" style="background: #00ff64; color: #000d05;">Publish</span>
+                </div>
+              </div>
+              <div class="p-4 col-span-3" style="background: #f8fffb; border: 1px solid #dfeae3;">
+                <div class="label-mono" style="color: #676c79;">Published this week</div>
+                <div class="mt-2 grid grid-cols-7 gap-1">
+                  <div class="h-8" style="background: #CCFFE0;"></div>
+                  <div class="h-8" style="background: #CCFFE0;"></div>
+                  <div class="h-8" style="background: #008c44;"></div>
+                  <div class="h-8" style="background: #CCFFE0;"></div>
+                  <div class="h-8" style="background: #008c44;"></div>
+                  <div class="h-8" style="background: #008c44;"></div>
+                  <div class="h-8" style="background: #002910;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Inline quote 1 -->
+        <article id="quote" class="p-10 md:p-16 relative overflow-hidden" style="background: #002910; color: #ffffff;">
+          <div aria-hidden class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full" style="background: radial-gradient(closest-side, rgba(0,255,100,0.15), transparent);"></div>
+          <div class="max-w-[820px] relative">
+            <div class="t-display" style="font-size: 64px; line-height: 1; color: #00ff64;">"</div>
+            <p class="t-h3 mt-3 text-white" style="font-size: 32px;">
+              AirOps gives our content team the leverage to compete in AI search at the velocity the channel demands. We're shipping refreshes 5× faster — without growing the team.
+            </p>
+            <div class="mt-8 flex items-center gap-4">
+              <div class="h-12 w-12 flex items-center justify-center" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+                <span class="label-mono text-white">JL</span>
+              </div>
+              <div>
+                <div class="t-body font-semibold text-white">Jamie Liu</div>
+                <div class="label-mono" style="color: #ffffff; opacity: 0.55;">VP Growth · Webflow</div>
+              </div>
+              <div class="ml-auto label-mono text-white/55">Placeholder — Jordan to pull real quote</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: visual-left / text-right -->
+        <article class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="order-2 md:order-1 aspect-[5/4] p-6" style="background: #ffffff; border: 1px solid #dfeae3;">
+            <div class="flex items-center justify-between">
+              <div class="label-mono" style="color: #000d05;">Bulk content refresh — Q2</div>
+              <span class="pill-label">2,000 rows</span>
+            </div>
+            <div class="mt-5">
+              <div class="grid grid-cols-5 gap-2 label-mono pb-2 border-b" style="color: #676c79; border-color: #dfeae3;">
+                <div>URL</div><div>Brand voice</div><div>Citations</div><div>Status</div><div>Action</div>
+              </div>
+              <div class="mt-3 space-y-2">
+                <div class="grid grid-cols-5 gap-2 items-center">
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2 w-3/4" style="background: #008c44;"></div>
+                  <div class="label-mono px-2 py-0.5 inline-block w-fit" style="background: #CCFFE0; color: #002910;">Published</div>
+                  <div class="h-2" style="background: #f8fffb;"></div>
+                </div>
+                <div class="grid grid-cols-5 gap-2 items-center">
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2 w-1/2" style="background: #008c44;"></div>
+                  <div class="label-mono px-2 py-0.5 inline-block w-fit" style="background: #EEFF8C; color: #000d05;">Review</div>
+                  <div class="h-2" style="background: #f8fffb;"></div>
+                </div>
+                <div class="grid grid-cols-5 gap-2 items-center">
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2 w-2/3" style="background: #008c44;"></div>
+                  <div class="label-mono px-2 py-0.5 inline-block w-fit" style="background: #CCFFE0; color: #002910;">Published</div>
+                  <div class="h-2" style="background: #f8fffb;"></div>
+                </div>
+                <div class="grid grid-cols-5 gap-2 items-center">
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2 w-1/3" style="background: #dfeae3;"></div>
+                  <div class="label-mono px-2 py-0.5 inline-block w-fit" style="background: #f8fffb; color: #676c79; border: 1px solid #dfeae3;">Queued</div>
+                  <div class="h-2" style="background: #f8fffb;"></div>
+                </div>
+                <div class="grid grid-cols-5 gap-2 items-center">
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2 w-4/5" style="background: #008c44;"></div>
+                  <div class="label-mono px-2 py-0.5 inline-block w-fit" style="background: #CCFFE0; color: #002910;">Published</div>
+                  <div class="h-2" style="background: #f8fffb;"></div>
+                </div>
+                <div class="grid grid-cols-5 gap-2 items-center">
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2" style="background: #dfeae3;"></div>
+                  <div class="h-2 w-3/4" style="background: #008c44;"></div>
+                  <div class="label-mono px-2 py-0.5 inline-block w-fit" style="background: #CCFFE0; color: #002910;">Published</div>
+                  <div class="h-2" style="background: #f8fffb;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="order-1 md:order-2">
+            <span class="pill-label">Content ops that scale</span>
+            <h3 class="t-h3 mt-5" style="color: #000d05; font-size: 40px;">2 people. 2,000 pages.<br />No bottleneck.</h3>
+            <p class="t-body-lg mt-6" style="color: #676c79;">
+              Your team isn't growing, but your content library is decaying. AirOps handles bulk content refresh, net-new production, and CMS publishing in workflows your team controls — not one-off prompts.
+            </p>
+            <div class="mt-8 flex items-start gap-3 p-5" style="background: #CCFFE0; border: 1px solid #d4e8da;">
+              <div class="mt-1 h-2 w-2" style="background: #008c44;"></div>
+              <p class="t-body font-medium" style="color: #000d05;">Docebo cut production costs 50% and eliminated agency dependency.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: text-left / visual-right -->
+        <article class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <span class="pill-label">Built for the enterprise stack</span>
+            <h3 class="t-h3 mt-5" style="color: #000d05; font-size: 40px;">Your CMS. Your brand voice.<br />Your review process.</h3>
+            <p class="t-body-lg mt-6" style="color: #676c79;">
+              AirOps integrates with Drupal, Contentful, Sanity, WordPress, Webflow, and custom CMS environments. Content lands in draft for human review before publishing. Brand Kits enforce voice, tone, and compliance rules at every step.
+            </p>
+            <div class="mt-8 flex items-start gap-3 p-5" style="background: #CCFFE0; border: 1px solid #d4e8da;">
+              <div class="mt-1 h-2 w-2" style="background: #008c44;"></div>
+              <p class="t-body font-medium" style="color: #000d05;">Used by Carta, Chime, Ramp, and 200+ enterprise content teams.</p>
+            </div>
+          </div>
+          <div class="aspect-[5/4] p-8" style="background: #ffffff; border: 1px solid #dfeae3;">
+            <div class="label-mono" style="color: #676c79;">Native integrations</div>
+            <div class="mt-5 grid grid-cols-3 gap-2">
+              <div class="p-4 text-center t-body font-semibold" style="background: #f8fffb; border: 1px solid #dfeae3; color: #000d05;">Drupal</div>
+              <div class="p-4 text-center t-body font-semibold" style="background: #f8fffb; border: 1px solid #dfeae3; color: #000d05;">Contentful</div>
+              <div class="p-4 text-center t-body font-semibold" style="background: #f8fffb; border: 1px solid #dfeae3; color: #000d05;">Sanity</div>
+              <div class="p-4 text-center t-body font-semibold" style="background: #f8fffb; border: 1px solid #dfeae3; color: #000d05;">WordPress</div>
+              <div class="p-4 text-center t-body font-semibold" style="background: #f8fffb; border: 1px solid #dfeae3; color: #000d05;">Webflow</div>
+              <div class="p-4 text-center t-body font-semibold" style="background: #f8fffb; border: 1px solid #dfeae3; color: #000d05;">Prismic</div>
+              <div class="p-4 text-center t-body font-semibold col-span-3" style="background: #002910; color: #ffffff;">+ Custom CMS via API</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================== TRUST GRID ============================== -->
+    <section id="trust" style="background: #002910;" class="text-white">
+      <div class="container-brand py-24 md:py-32">
+        <div class="max-w-[820px]">
+          <span class="label-mono" style="color: #00ff64;">Enterprise-ready</span>
+          <h2 class="t-h2 mt-6 text-white text-[44px] md:text-[56px]">
+            Built for procurement,<br />security, and brand.
+          </h2>
+          <p class="t-body-lg mt-6 max-w-[640px] text-white/80">
+            Six answers to the questions every enterprise buyer's review committee asks before signing.
+          </p>
+        </div>
+        <div class="mt-14 grid gap-px md:grid-cols-2 lg:grid-cols-3" style="background: rgba(255,255,255,0.10);">
+          <div class="p-8" style="background: #002910;">
+            <span class="label-mono" style="color: #00ff64;">Security</span>
+            <h4 class="t-section mt-4 text-white">SOC 2 Type II</h4>
+            <p class="t-body mt-3 text-white/70">Data never used to train models. Workspace-level isolation by default.</p>
+          </div>
+          <div class="p-8" style="background: #002910;">
+            <span class="label-mono" style="color: #00ff64;">Integrations</span>
+            <h4 class="t-section mt-4 text-white">Native to your CMS</h4>
+            <p class="t-body mt-3 text-white/70">Drupal, Contentful, Sanity, WordPress, Webflow, Prismic, custom CMS via API.</p>
+          </div>
+          <div class="p-8" style="background: #002910;">
+            <span class="label-mono" style="color: #00ff64;">AI engine</span>
+            <h4 class="t-section mt-4 text-white">Model-agnostic orchestration</h4>
+            <p class="t-body mt-3 text-white/70">Orchestration layer over OpenAI, Anthropic, and Google. You choose the model. Your data stays yours.</p>
+          </div>
+          <div class="p-8" style="background: #002910;">
+            <span class="label-mono" style="color: #00ff64;">Multi-brand</span>
+            <h4 class="t-section mt-4 text-white">Brands, locales, teams</h4>
+            <p class="t-body mt-3 text-white/70">Manage multiple brands, locales, and content teams from a single workspace with granular permissions.</p>
+          </div>
+          <div class="p-8" style="background: #002910;">
+            <span class="label-mono" style="color: #00ff64;">Review &amp; compliance</span>
+            <h4 class="t-section mt-4 text-white">Human review at any stage</h4>
+            <p class="t-body mt-3 text-white/70">Draft-to-publish gating for regulated industries. Review checkpoints at every workflow stage.</p>
+          </div>
+          <div class="p-8" style="background: #002910;">
+            <span class="label-mono" style="color: #00ff64;">Scale</span>
+            <h4 class="t-section mt-4 text-white">75,000+ tasks/month</h4>
+            <p class="t-body mt-3 text-white/70">API-first infrastructure built for enterprise content volumes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== IMPLEMENTATION ============================== -->
+    <section id="implementation" style="background: #F8FFFA;">
+      <div class="container-brand py-24 md:py-32">
+        <div class="max-w-[820px]">
+          <span class="pill-label">Implementation</span>
+          <h2 class="t-h2 mt-5" style="color: #000d05; font-size: 56px;">From signed to shipping<br />in under a month.</h2>
+          <p class="t-body-lg mt-6 max-w-[640px]" style="color: #676c79;">
+            A structured onboarding, supported by a dedicated Solutions Architect. Faster than enterprise teams expect.
+          </p>
+        </div>
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <div class="p-8" style="background: #ffffff; border: 1px solid #dfeae3;">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 flex items-center justify-center t-h5" style="background: #000d05; color: #ffffff;">1</div>
+              <span class="label-mono" style="color: #676c79;">Week 1</span>
+            </div>
+            <h4 class="t-section mt-6" style="color: #000d05;">Intake and brand context</h4>
+            <p class="t-body mt-3" style="color: #676c79;">Your SA ingests your brand voice, site map, product lines, and competitive landscape into your Brand Kit.</p>
+          </div>
+          <div class="p-8" style="background: #ffffff; border: 1px solid #dfeae3;">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 flex items-center justify-center t-h5" style="background: #000d05; color: #ffffff;">2</div>
+              <span class="label-mono" style="color: #676c79;">Weeks 2–4</span>
+            </div>
+            <h4 class="t-section mt-6" style="color: #000d05;">First workflow live</h4>
+            <p class="t-body mt-3" style="color: #676c79;">Custom workflow built, calibrated, and producing content at your quality bar. Content lands in draft for your team's review.</p>
+          </div>
+          <div class="p-8" style="background: #ffffff; border: 1px solid #008c44;">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 flex items-center justify-center t-h5" style="background: #00ff64; color: #000d05;">3</div>
+              <span class="label-mono" style="color: #008c44;">Ongoing</span>
+            </div>
+            <h4 class="t-section mt-6" style="color: #000d05;">Expand and compound</h4>
+            <p class="t-body mt-3" style="color: #676c79;">Add use cases (net-new pages, offsite content, localization) as you prove value internally. Your SA stays with you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section id="faq" style="background: #002910;" class="text-white">
+      <div class="container-brand py-24 md:py-32">
+        <div class="max-w-[820px]">
+          <span class="label-mono" style="color: #00ff64;">Frequently asked</span>
+          <h2 class="t-h2 mt-6 text-white text-[44px] md:text-[56px]">The six questions enterprise<br />buyers actually ask.</h2>
+          <p class="t-body-lg mt-6 max-w-[640px] text-white/80">Sourced from 90 days of Gong calls with enterprise prospects.</p>
+        </div>
+
+        <div class="mt-14 border-t border-b" style="border-color: rgba(255,255,255,0.10);">
+          <details class="group py-7" style="border-bottom: 1px solid rgba(255,255,255,0.10);">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 list-none">
+              <span class="t-section text-white">How does pricing work?</span>
+              <span class="chev label-mono transition-transform" style="color: #00ff64;">⌄</span>
+            </summary>
+            <p class="t-body-lg mt-4 max-w-[820px] text-white/75">Custom pricing based on use case complexity and volume. No per-seat fees. Starts with a scoped engagement and scales as you add use cases. Contact sales for a tailored quote.</p>
+          </details>
+          <details class="group py-7" style="border-bottom: 1px solid rgba(255,255,255,0.10);">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 list-none">
+              <span class="t-section text-white">What AI models do you use?</span>
+              <span class="chev label-mono transition-transform" style="color: #00ff64;">⌄</span>
+            </summary>
+            <p class="t-body-lg mt-4 max-w-[820px] text-white/75">AirOps is an orchestration layer over OpenAI, Anthropic, and Google models. Your data is never used to train models. You choose which model powers each workflow.</p>
+          </details>
+          <details class="group py-7" style="border-bottom: 1px solid rgba(255,255,255,0.10);">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 list-none">
+              <span class="t-section text-white">How do you integrate with our CMS?</span>
+              <span class="chev label-mono transition-transform" style="color: #00ff64;">⌄</span>
+            </summary>
+            <p class="t-body-lg mt-4 max-w-[820px] text-white/75">Native integrations for Drupal, Contentful, Sanity, WordPress, Webflow, and Prismic. Custom CMS via API. Content lands in draft/staging for review before publishing. Field mapping and content block support included.</p>
+          </details>
+          <details class="group py-7" style="border-bottom: 1px solid rgba(255,255,255,0.10);">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 list-none">
+              <span class="t-section text-white">What does the human review process look like?</span>
+              <span class="chev label-mono transition-transform" style="color: #00ff64;">⌄</span>
+            </summary>
+            <p class="t-body-lg mt-4 max-w-[820px] text-white/75">Human review checkpoints can be inserted at any stage of any workflow. Content is reviewed in-platform or pushed to your CMS in draft mode. Compliance review stages are supported for regulated industries.</p>
+          </details>
+          <details class="group py-7" style="border-bottom: 1px solid rgba(255,255,255,0.10);">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 list-none">
+              <span class="t-section text-white">How do you compare to Profound and other AEO tools?</span>
+              <span class="chev label-mono transition-transform" style="color: #00ff64;">⌄</span>
+            </summary>
+            <p class="t-body-lg mt-4 max-w-[820px] text-white/75">Profound is a visibility tool. AirOps is the execution layer. We track citations and visibility across 7 AI engines, then connect that data directly to content workflows that close the gaps. Most teams use AirOps to act on what monitoring tools surface.</p>
+          </details>
+          <details class="group py-7">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 list-none">
+              <span class="t-section text-white">How do you measure ROI?</span>
+              <span class="chev label-mono transition-transform" style="color: #00ff64;">⌄</span>
+            </summary>
+            <p class="t-body-lg mt-4 max-w-[820px] text-white/75">Page360 tracks citation rate, mention rate, share of voice, and ranking changes tied to specific content actions. Enterprise plans include SA support to build business cases with cost savings and growth projections.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BOTTOM CTA ============================== -->
+    <section style="background: #002910;" class="text-white relative overflow-hidden border-t" style="background: #002910; border-color: rgba(255,255,255,0.10);">
+      <div class="container-brand py-24 md:py-32 relative">
+        <div aria-hidden class="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full" style="background: radial-gradient(closest-side, rgba(0,255,100,0.15), transparent);"></div>
+        <div class="relative max-w-[820px]">
+          <span class="label-mono" style="color: #00ff64;">Ready when you are</span>
+          <h2 class="t-h2 mt-6 text-white text-[44px] md:text-[64px]">See how AirOps works<br />for enterprise teams.</h2>
+          <p class="t-body-lg mt-6 max-w-[640px] text-white/80">A 30-minute demo with a Solutions Architect. We'll map AirOps to your stack and your top 1–2 use cases.</p>
+          <form onsubmit="event.preventDefault(); alert('Mockup — form not wired.');" class="mt-9 flex w-full max-w-[600px] flex-col sm:flex-row gap-3">
+            <input type="email" required placeholder="Work email" class="input-brand flex-1" />
+            <button type="submit" class="btn-primary whitespace-nowrap">Book a demo</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FOOTER ============================== -->
+    <footer style="background: #002910; border-top: 1px solid rgba(255,255,255,0.10);" class="text-white/85">
+      <div class="container-brand py-16 md:py-20">
+        <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <img
+              src="https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc3NzE3NTkzLCJwdXIiOiJibG9iX2lkIn19--e377642a60a472285a3ec5430e5a26157548328c/airops-logo-on-forest.svg"
+              alt="AirOps"
+              class="h-7 w-auto"
+            />
+            <p class="t-body mt-5 max-w-sm text-white/70">
+              The execution layer for enterprise content. Turn AI visibility data into published, on-brand content your team controls.
+            </p>
+          </div>
+          <div>
+            <div class="label-mono" style="color: rgba(255,255,255,0.55);">Product</div>
+            <ul class="mt-4 space-y-3">
+              <li><a href="#features" class="t-body hover:text-white">How it works</a></li>
+              <li><a href="#quote" class="t-body hover:text-white">Customer stories</a></li>
+              <li><a href="#faq" class="t-body hover:text-white">Packages / pricing</a></li>
+              <li><a href="#book" class="t-body hover:text-white">Book a Demo</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="label-mono" style="color: rgba(255,255,255,0.55);">Company</div>
+            <ul class="mt-4 space-y-3">
+              <li><a href="https://www.airops.com/privacy" class="t-body hover:text-white">Privacy Policy</a></li>
+              <li><a href="https://www.airops.com/terms" class="t-body hover:text-white">Terms</a></li>
+              <li><a href="mailto:info@airops.com" class="t-body hover:text-white">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-14 flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-8 label-mono" style="border-top: 1px solid rgba(255,255,255,0.10); color: rgba(255,255,255,0.55);">
+          <span>© 2026 AirOps Inc. · All rights reserved.</span>
+          <span>SOC 2 Type II · GDPR · Workspace isolation by default</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Sticky nav: transparent over dark hero, white forest-tinted background after scroll
+      const nav = document.getElementById("nav");
+      const logo = document.getElementById("logo-img");
+      const links = document.querySelectorAll("#nav-links a");
+      const logoForest = "https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc3NzE3NTkzLCJwdXIiOiJibG9iX2lkIn19--e377642a60a472285a3ec5430e5a26157548328c/airops-logo-on-forest.svg";
+      const logoWhite  = "https://cdn.airops.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc5MzQxNzM0LCJwdXIiOiJibG9iX2lkIn19--82dea19b9641928a6e1bbe70cbff6a00ddfc4bb7/airops-logo-on-white.svg";
+      function update() {
+        if (window.scrollY > 24) {
+          nav.style.background = "rgba(248,255,250,0.92)";
+          nav.style.backdropFilter = "blur(12px)";
+          nav.style.borderBottom = "1px solid #dfeae3";
+          logo.src = logoWhite;
+          links.forEach((l) => { l.style.color = "#000d05"; });
+        } else {
+          nav.style.background = "transparent";
+          nav.style.backdropFilter = "none";
+          nav.style.borderBottom = "none";
+          logo.src = logoForest;
+          links.forEach((l) => { l.style.color = "rgba(255,255,255,0.85)"; });
+        }
+      }
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+    </script>
+  </body>
+</html>
